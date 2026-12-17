@@ -10,7 +10,7 @@ services:
     runtime: node
     plan: free
     region: frankfurt
-    buildCommand: cd backend && npm ci --omit=dev
+    buildCommand: cd frontend && npm ci --include=dev && npm run build && cd ../backend && npm ci --omit=dev
     startCommand: cd backend && node prepare-cloud.js && node src/server.js
     healthCheckPath: /api/v1/health
     envVars:

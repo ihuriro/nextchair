@@ -1,0 +1,399 @@
+@import "tailwindcss";
+:root {
+  --wine: #732338;
+  --ink: #301d21;
+  --cream: #faf6f0;
+  --peach: #ffcca3;
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "Manrope Variable", sans-serif;
+}
+header {
+  background: #fffcf8;
+  border-bottom: 1px solid #ece2da;
+}
+nav,
+main {
+  width: min(1160px, 92%);
+  margin: auto;
+}
+nav,
+strong,
+button,
+footer,
+.strip,
+.city,
+.cta,
+.slides {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+nav {
+  height: 78px;
+}
+strong {
+  color: var(--wine);
+  font-size: 25px;
+  letter-spacing: -1.3px;
+  margin-right: auto;
+  font-weight: 850;
+}
+svg {
+  width: 18px;
+  height: 18px;
+}
+strong svg {
+  width: 38px;
+  height: 38px;
+  padding: 8px;
+  border-radius: 50%;
+  color: var(--peach);
+  background: var(--wine);
+}
+.city {
+  font-size: 14px;
+  font-weight: 700;
+  margin-right: 20px;
+}
+main {
+  padding-top: 24px;
+}
+button,
+select,
+.cta {
+  cursor: pointer;
+  background: var(--wine);
+  color: white;
+  font-size: 14px;
+  border-radius: 40px;
+  padding: 12px 21px;
+  font-weight: 750;
+  justify-content: center;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+button[hidden] {
+  display: none;
+}
+button:hover,
+.cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.13);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.plain,
+.sync {
+  color: var(--wine);
+  background: transparent;
+  padding: 6px;
+}
+.sync {
+  color: #775c53;
+  font-size: 12px;
+  padding: 7px 0 0;
+  font-weight: 600;
+}
+.light {
+  color: #603c37;
+  background: #f1e8df;
+}
+section,
+.banner {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: #31151d;
+  color: #fff9f1;
+  padding: 44px 5%;
+  border-radius: 24px;
+}
+.cover,
+.banner img {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 68%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% 45%;
+  z-index: -2;
+  animation: appear 0.65s ease-out;
+}
+section:before,
+.banner:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #31151d 32%, #31151dd6 43%, #31151d19 73%),
+    linear-gradient(transparent 70%, #240f176e);
+}
+.pitch label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--peach);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+.pitch label:before {
+  content: "";
+  width: 30px;
+  height: 2px;
+  background: currentColor;
+}
+h1,
+h2,
+h3 {
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  font-family: "Playfair Display Variable", Georgia, serif;
+}
+h1 {
+  font-size: clamp(42px, 5vw, 68px);
+  margin: 15px 0 18px;
+}
+em {
+  color: var(--peach);
+  font-style: italic;
+}
+h2 {
+  font-size: 32px;
+}
+h3 {
+  font-size: 28px;
+  margin-bottom: 5px;
+}
+p {
+  font-size: 14px;
+  color: #705d57;
+  line-height: 1.6;
+}
+section p {
+  color: #f8e7dd;
+  font-size: 16px;
+  max-width: 370px;
+}
+.cta {
+  background: var(--peach);
+  color: #3b1722;
+  width: fit-content;
+  margin-top: 23px;
+  padding: 14px 24px;
+}
+.slides {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  border-radius: 40px;
+  background: #211519bc;
+  padding: 4px;
+  gap: 0;
+}
+.slides button {
+  font-size: 12px;
+  background: transparent;
+  padding: 9px 16px;
+}
+.slides [aria-pressed="true"] {
+  background: #fff7ef;
+  color: var(--ink);
+}
+#explore {
+  scroll-margin: 20px;
+  margin: 32px 0 18px;
+}
+article,
+dialog {
+  padding: 24px;
+  background: #fffdfa;
+  border-radius: 20px;
+  border: 1px solid #ebdfd5;
+  box-shadow: 0 5px 18px #43132006;
+}
+.shot {
+  position: relative;
+  margin: -24px -24px 17px;
+  overflow: hidden;
+  border-radius: 20px 20px 0 0;
+}
+.shot img,
+.dialogimg {
+  width: 100%;
+  height: clamp(150px, 14vw, 192px);
+  object-fit: cover;
+  transition: transform 0.55s;
+}
+.pro:hover img {
+  transform: scale(1.035);
+}
+.type {
+  font-weight: 800;
+  color: var(--wine);
+  text-transform: capitalize;
+}
+small {
+  background: #f5e7db;
+  padding: 7px 13px;
+  color: #65302b;
+  border-radius: 40px;
+  font-weight: 800;
+  font-size: 11px;
+}
+.shot small {
+  position: absolute;
+  left: 15px;
+  top: 15px;
+}
+small[data-state="OPEN"] {
+  background: #f1fff4;
+  color: #235437;
+}
+small[data-state="OPEN"]:before {
+  content: "●";
+  color: #31875b;
+  margin-right: 6px;
+}
+.strip {
+  margin: 15px 0 20px;
+  padding: 14px 0;
+  border-block: 1px solid #eee4df;
+  font-size: 14px;
+  font-weight: 650;
+}
+.strip svg + svg {
+  margin-left: 20px;
+}
+footer {
+  margin: 40px 0;
+  justify-content: space-between;
+  font-size: 13px;
+}
+dialog {
+  margin: auto;
+  width: min(430px, 95vw);
+  color: inherit;
+}
+dialog[open] {
+  animation: appear 0.25s;
+}
+.dialogimg {
+  height: 115px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+dialog::backdrop {
+  background: #210b14b5;
+  backdrop-filter: blur(4px);
+}
+form {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+input {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #dbcac3;
+  width: 100%;
+  font-size: 16px;
+}
+aside {
+  padding: 14px;
+  color: #852915;
+  background: #fff0df;
+  border-radius: 12px;
+}
+@keyframes appear {
+  from {
+    opacity: 0.25;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 760px) {
+  .city {
+    display: none;
+  }
+  nav {
+    height: 65px;
+  }
+  strong {
+    font-size: 21px;
+  }
+  main {
+    padding-top: 14px;
+  }
+  section {
+    padding: 162px 20px 24px;
+  }
+  .cover {
+    width: 100%;
+    height: 220px;
+    object-position: 60% 37%;
+  }
+  section:before {
+    background: linear-gradient(transparent 65px, #31151d 219px);
+  }
+  .slides {
+    top: 12px;
+    bottom: auto;
+    right: 12px;
+  }
+  .slides button {
+    padding: 7px 12px;
+  }
+  h1 {
+    font-size: clamp(31px, 9.7vw, 46px);
+  }
+  h2 {
+    font-size: 26px;
+  }
+  article {
+    padding: 16px;
+  }
+  .shot {
+    margin: -16px -16px 15px;
+  }
+  button {
+    padding: 11px 14px;
+    font-size: 13px;
+  }
+  b {
+    font-size: 13px;
+  }
+  section p {
+    font-size: 14px;
+  }
+  h3 {
+    font-size: 21px;
+  }
+  .pitch label {
+    font-size: 9px;
+  }
+  .cta {
+    margin-top: 14px;
+    padding: 12px 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  :root {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto;
+  }
+}

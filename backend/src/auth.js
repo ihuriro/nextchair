@@ -67,7 +67,7 @@ async function authenticate(req, res, next) {
     rows: [user],
   } = await db.query(
     "SELECT " +
-      fields +
+      fields + ",(SELECT id FROM professionals WHERE user_id=users.id) AS professional_id" +
       " FROM users WHERE id=$1 AND password_hash IS NOT NULL",
     [claims.sub],
   );
