@@ -44,6 +44,8 @@ app.get(
     res.json({ data: rows });
   },
 );
+require("./docs")(app);
+app.use("/api/v1", require("./business").router);
 app.use((req, res) => res.status(404).json({ error: "Route not found" }));
 app.use((err, req, res, next) => {
   if (err instanceof require("zod").ZodError)

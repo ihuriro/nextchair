@@ -8,7 +8,8 @@
     "start": "node --env-file-if-exists=.env src/server.js",
     "dev": "node --env-file=.env --watch src/server.js",
     "test": "node --env-file=.env --test",
-    "configure": "node configure.js"
+    "configure": "node configure.js",
+    "demo": "node --env-file=.env demo.js"
   },
   "keywords": [],
   "author": "",
@@ -22,6 +23,7 @@
     "helmet": "^9.0.0",
     "jsonwebtoken": "^9.0.3",
     "pg": "^8.23.1",
+    "swagger-ui-express": "^5.0.1",
     "zod": "^4.6.7"
   }
 }
