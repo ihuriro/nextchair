@@ -1,0 +1,46 @@
+databases:
+  - name: nextchair-db
+    plan: free
+    region: frankfurt
+    postgresMajorVersion: "17"
+    ipAllowList: []
+services:
+  - type: web
+    name: nextchair-ihuriro
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: cd backend && npm ci --omit=dev
+    startCommand: cd backend && node prepare-cloud.js && node src/server.js
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: BARBER_PASSWORD
+        generateValue: true
+      - key: CUSTOMER_PASSWORD
+        generateValue: true
+      - key: PGHOST
+        fromDatabase:
+          name: nextchair-db
+          property: host
+      - key: PGPORT
+        fromDatabase:
+          name: nextchair-db
+          property: port
+      - key: PGUSER
+        fromDatabase:
+          name: nextchair-db
+          property: user
+      - key: PGPASSWORD
+        fromDatabase:
+          name: nextchair-db
+          property: password
+      - key: PGDATABASE
+        fromDatabase:
+          name: nextchair-db
+          property: database

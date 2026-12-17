@@ -2,6 +2,7 @@ const express = require("express");
 const { env, db } = require("./config");
 const { router, authenticate, roles } = require("./auth");
 const app = express();
+if (process.env.RENDER === "true") app.set("trust proxy", 1);
 app.use(
   require("helmet")(),
   require("cors")({ origin: env.CLIENT_ORIGIN }),
