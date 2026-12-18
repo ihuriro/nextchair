@@ -12,7 +12,11 @@ app.use((req, res, next) => {
   res.set("Cache-Control", "no-store");
   next();
 });
-app.use(express.static(require("node:path").resolve(__dirname,"../../frontend/dist")));
+app.use(
+  express.static(
+    require("node:path").resolve(__dirname, "../../frontend/dist"),
+  ),
+);
 app.get("/api/v1/health", async (req, res) => {
   try {
     await db.query("SELECT id FROM users LIMIT 0");
@@ -46,6 +50,7 @@ app.get(
     res.json({ data: rows });
   },
 );
+app.use("/api/v1/admin", require("./admin").router);
 require("./docs")(app);
 app.use("/api/v1", require("./business").router);
 app.use((req, res) => res.status(404).json({ error: "Route not found" }));

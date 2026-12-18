@@ -20,6 +20,8 @@ services:
         value: production
       - key: JWT_SECRET
         generateValue: true
+      - key: ADMIN_BOOTSTRAP_PASSWORD
+        generateValue: true
       - key: BARBER_PASSWORD
         generateValue: true
       - key: CUSTOMER_PASSWORD

@@ -1,3 +1,4 @@
+import Admin from "./Admin.jsx";
 import "@fontsource-variable/playfair-display";
 import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
@@ -34,6 +35,7 @@ async function api(path, method = "GET", body) {
     },
     body: JSON.stringify(body),
   });
+  if (res.status === 204) return null;
   const json = await res.json();
   if (res.status === 401 && sessionStorage.jwt) {
     sessionStorage.removeItem("jwt");
@@ -74,6 +76,11 @@ function App() {
         api("salons"),
         sessionStorage.jwt ? api("auth/me") : null,
       ]);
+      if (me?.role === "ADMIN") {
+        if (current === serial.current)
+          setData({ pros: [], visits: [], user: me });
+        return;
+      }
       const history = ["CUSTOMER", "PROFESSIONAL"].includes(me?.role)
         ? await api("visits")
         : [];
@@ -247,7 +254,7 @@ function App() {
           {user && (
             <>
               <button
-                hidden={staff}
+                hidden={staff || user.role === "ADMIN"}
                 className="plain"
                 onClick={() => setPage(page === "Find" ? "Visits" : "Find")}
               >
@@ -278,7 +285,9 @@ function App() {
       </header>
       <main>
         {msg && !modal && <aside role="alert">{msg}</aside>}
-        {!staff && page === "Find" ? (
+        {user?.role === "ADMIN" ? (
+          <Admin api={api} user={user} />
+        ) : !staff && page === "Find" ? (
           <>
             <section>
               <img

@@ -1,7 +1,7 @@
 const { z } = require("zod");
 const ui = require("swagger-ui-express");
 const login = { email: z.email(), password: z.string().min(10) };
-const endpoints = [...require("./business").docs];
+const endpoints = [...require("./business").docs, ...require("./admin").docs];
 for (const [method, path, access, shape, status = 200] of [
   ["get", "/health"],
   [
@@ -46,7 +46,7 @@ const doc = {
   },
   paths: {},
 };
-for (const { method, path, access, schema, status } of endpoints) {
+for (const { method, path, access, schema, status, query } of endpoints) {
   const url = path.replace(":id", "{id}");
   const op = {
     tags: [path.split("/")[1]],
@@ -63,6 +63,10 @@ for (const { method, path, access, schema, status } of endpoints) {
       },
     },
   };
+  if (query)
+    op.parameters = Object.entries(z.toJSONSchema(query).properties).map(
+      ([name, schema]) => ({ name, in: "query", required: false, schema }),
+    );
   if (schema) {
     const json = z.toJSONSchema(schema);
     delete json.$schema;

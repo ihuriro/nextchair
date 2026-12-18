@@ -1,0 +1,146 @@
+.admin {
+  min-height: 65vh;
+  animation: appear 0.25s;
+}
+.admhead,
+.servicerow,
+.admtabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0 16px;
+}
+.eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--wine);
+  letter-spacing: 0.13em;
+  margin-bottom: 9px;
+}
+.admin h2 {
+  font-size: clamp(32px, 4vw, 48px);
+}
+.admtabs {
+  justify-content: flex-start;
+  gap: 4px;
+  border-bottom: 1px solid #e8dad0;
+  padding-bottom: 15px;
+}
+.admtabs button[aria-pressed="false"] {
+  color: #67474b;
+  background: transparent;
+}
+.admin select {
+  background: white;
+  color: var(--ink);
+  border: 1px solid #dbcfc8;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.metrics div,
+.servicerow,
+.admin form,
+.scrolltable {
+  background: #fffefd;
+  border: 1px solid #eadfd7;
+  border-radius: 16px;
+  padding: 18px 21px;
+}
+.metrics div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 650;
+  color: #694d50;
+}
+.metrics b {
+  font-size: 34px;
+  letter-spacing: -0.04em;
+}
+.metrics div:nth-child(n + 5):nth-child(-n + 8) {
+  background: #572132;
+  color: #ffdec2;
+}
+.scrolltable {
+  overflow-x: auto;
+  padding: 4px 16px;
+}
+.admin table {
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+}
+.admin th,
+.admin td {
+  padding: 14px 9px;
+  vertical-align: top;
+}
+.admin tr + tr,
+.admin th {
+  border-top: 1px solid #efe6e1;
+}
+.admin th {
+  border-top: 0;
+  color: #795952;
+  font-size: 12px;
+}
+.admin td p {
+  font-size: 12px;
+}
+.admin .badge {
+  font-weight: 800;
+  font-size: 11px;
+  white-space: nowrap;
+  padding: 5px 9px;
+  border-radius: 18px;
+  background: #f7ecdf;
+}
+.admin .IN_SERVICE,
+.admin .DONE {
+  background: #def3e1;
+  color: #20583b;
+}
+.admin .CANCELLED,
+.admin .NO_SHOW {
+  background: #f7dce3;
+  color: #842139;
+}
+.servicerow {
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.admin form {
+  max-width: 600px;
+  margin: 20px 0;
+}
+.admin input {
+  margin-top: 5px;
+}
+@media (max-width: 760px) {
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .metrics div {
+    padding: 14px;
+    font-size: 13px;
+  }
+  .admtabs button {
+    padding: 9px;
+  }
+  .admin td {
+    min-width: 80px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin {
+    animation: none;
+  }
+}

@@ -35,6 +35,25 @@ async function setup() {
       }
       await client.query("COMMIT");
     }
+    // Provision on existing deployments too. Never promote or reset a user.
+    const bootstrap = process.env.ADMIN_BOOTSTRAP_PASSWORD;
+    if (bootstrap) {
+      const {
+        rows: [admin],
+      } = await client.query(
+        "SELECT id,password_hash IS NULL AS pending FROM users WHERE email=$1 AND role='ADMIN'",
+        ["admin@example.test"],
+      );
+      if (!admin) throw Error("Seed admin unavailable");
+      if (admin.pending) {
+        if (bootstrap.length < 16 || Buffer.byteLength(bootstrap) > 72)
+          throw Error("Invalid bootstrap secret");
+        await client.query(
+          "UPDATE users SET password_hash=$1 WHERE id=$2 AND role='ADMIN' AND password_hash IS NULL",
+          [await bcrypt.hash(bootstrap, 12), admin.id],
+        );
+      }
+    }
     await client.query("SELECT ticket FROM queue_board LIMIT 1");
     console.log("NextChair database ready");
   } catch (err) {
